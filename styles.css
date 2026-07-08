@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
+
+:root {
+  --bg-main: #fbf9f5;             /* Crema harina suave: aporta calidez y hogar */
+  --bg-alt: #f4efea;              /* Tono tostado suave para alternar bloques */
+  --charcoal-dark: #191615;       /* Negro ceniza/carbón del horno de leña */
+  --pomodoro-red: #b91c1c;        /* Rojo tomate concentrado, estimula el apetito */
+  --pomodoro-hover: #991b1b;
+  --text-main: #2e2a28;           /* Texto oscuro orgánico (no negro puro) */
+  --text-muted: #6e6661;
+  --white: #ffffff;
+  
+  --font-heading: 'Playfair Display', serif;
+  --font-main: 'Inter', sans-serif;
+  
+  --max-width: 1100px;
+  --border-radius: 4px;           /* Bordes casi rectos, evoca corte artesanal y seriedad */
+  --transition: all 0.25s ease-in-out;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-main);
+  color: var(--text-main);
+  background-color: var(--bg-main);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+h1, h2, h3, h4 { 
+  font-family: var(--font-heading); 
+  color: var(--charcoal-dark);
+  font-weight: 700;
+}
+
+.container { max-width: var(--max-width); margin: auto; padding: 70px 20px; }
+.text-center { text-align: center; }
+.mt-4 { margin-top: 20px; }
+.mt-5 { margin-top: 40px; }
+
+/* NAVBAR COMPARTIDA */
+.navbar { position: sticky; top: 0; width: 100%; background: rgba(25, 22, 21, 0.98); border-bottom: 1px solid #2e2624; z-index: 1000; padding: 5px 0;}
+.nav-container { max-width: var(--max-width); margin: auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-family: var(--font-heading); font-size: 24px; text-decoration: none; color: var(--white); font-weight: 700; letter-spacing: 1px; }
+.nav-links a { text-decoration: none; color: #d4cecb; margin-left: 25px; font-weight: 500; font-size: 14px; transition: var(--transition); text-transform: uppercase; letter-spacing: 0.5px; }
+.nav-links a:hover, .nav-links a.active-link { color: var(--white); border-bottom: 2px solid var(--pomodoro-red); padding-bottom: 4px; }
+.menu-toggle { display: none; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--white); }
+
+.section { background-color: var(--bg-main); scroll-margin-top: 70px; }
+.alt { background-color: var(--bg-alt); }
+.section-header { text-align: center; max-width: 650px; margin: 0 auto 50px auto; }
+.section-header h2 { font-size: 36px; margin-bottom: 15px; position: relative; font-style: italic;}
+.section-header p { color: var(--text-muted); font-size: 17px; }
+
+/* HERO (PÁGINA PRINCIPAL) */
+.hero-pizza { 
+  padding-top: 130px;
+  padding-bottom: 110px;
+  background: linear-gradient(rgba(25, 22, 21, 0.75), rgba(25, 22, 21, 0.85)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  color: var(--white);
+  text-align: center;
+}
+.hero-content-center { max-width: 800px; margin: auto; padding: 0 20px; }
+.tag-hero { display: inline-block; background-color: var(--pomodoro-red); color: var(--white); padding: 5px 14px; font-size: 13px; font-weight: 600; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
+.hero-content-center h1 { font-size: 52px; color: var(--white); margin-bottom: 20px; line-height: 1.15; }
+.hero-content-center p.sub { color: #e5dfdb; font-size: 19px; margin-bottom: 35px; font-weight: 300; }
+.hero-actions { display: flex; gap: 20px; justify-content: center; }
+
+/* BOTONES */
+.btn { display: inline-block; padding: 14px 28px; text-decoration: none; font-size: 15px; font-weight: 600; border-radius: var(--border-radius); transition: var(--transition); text-align: center; text-transform: uppercase; letter-spacing: 0.5px;}
+.btn-primary { background-color: var(--pomodoro-red); color: var(--white); }
+.btn-primary:hover { background-color: var(--pomodoro-hover); transform: translateY(-1px); }
+.btn-secondary { background-color: transparent; color: var(--white); border: 2px solid var(--white); }
+.btn-secondary:hover { background-color: var(--white); color: var(--charcoal-dark); }
+.btn-outline-dark-large { background: transparent; border: 2px solid var(--charcoal-dark); color: var(--charcoal-dark); padding: 16px 32px; font-size: 16px; }
+.btn-outline-dark-large:hover { background: var(--charcoal-dark); color: var(--white); }
+
+/* SECCIÓN: EL SECRETO (CARACTERÍSTICAS) */
+.grid-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+.feature-card { background: transparent; text-align: center; padding: 10px; }
+.feature-icon { font-size: 44px; margin-bottom: 15px; display: block; }
+.feature-card h3 { font-size: 22px; margin-bottom: 12px; font-style: italic; }
+.feature-card p { color: var(--text-muted); font-size: 15px; }
+
+/* ESCAPARATE DE PIZZAS DESTACADAS */
+.grid-shop { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.product-card { background: var(--white); border: 1px solid #eadecf; display: flex; flex-direction: column; border-radius: var(--border-radius); overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
+.product-img-wrapper { position: relative; width: 100%; height: 240px; overflow: hidden; }
+.product-img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+.product-card:hover .product-img { transform: scale(1.04); }
+.product-price { position: absolute; bottom: 15px; right: 15px; background: var(--charcoal-dark); color: var(--white); font-family: var(--font-main); font-size: 16px; font-weight: 600; padding: 4px 12px; }
+.product-info { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+.product-info h3 { font-size: 22px; margin-bottom: 8px; }
+.product-info p { color: var(--text-muted); font-size: 14px; }
+
+/* UBICACIÓN Y MAPA */
+.grid-location { display: grid; grid-template-columns: 1fr 1.2fr; border: 1px solid #eadecf; border-radius: var(--border-radius); overflow: hidden; background: var(--white); }
+.location-info { padding: 45px; }
+.location-info h2 { font-size: 32px; margin-bottom: 15px; }
+.location-intro { color: var(--text-muted); margin-bottom: 25px; }
+.info-block h4 { font-size: 16px; text-transform: uppercase; color: var(--pomodoro-red); margin-bottom: 4px; font-family: var(--font-main); font-weight: 600; letter-spacing: 0.5px;}
+.info-block p { color: var(--text-main); font-size: 15px; margin-bottom: 15px; }
+.map-container { min-height: 400px; width: 100%; }
+.map-container iframe { width: 100%; height: 100%; display: block; filter: sepia(0.15) contrast(1.02); } /* Filtro leve para encajar con el tono crema */
+
+/* FOOTER */
+.footer { background: var(--charcoal-dark); color: #a19692; font-size: 14px; text-align: center; padding: 40px 20px; border-top: 1px solid #2e2624; }
+.footer-links a { color: #a19692; text-decoration: none; margin: 0 10px; }
+.footer-links a:hover { color: var(--white); }
+
+
+/* ==========================================================================
+   ESTILOS ESPECÍFICOS PARA LA CARTA COMPLETA (carta.html)
+   ========================================================================== */
+.body-carta { background-color: #fdfcf9; } /* Fondo ligerísimamente más limpio para leer comida */
+.container-carta { max-width: 750px; padding-top: 50px; padding-bottom: 100px; }
+.carta-header { text-align: center; margin-bottom: 60px; border-bottom: 1px dashed #eadecf; padding-bottom: 30px; }
+.carta-header h1 { font-size: 46px; color: var(--charcoal-dark); margin-bottom: 10px; font-style: italic; }
+.carta-subtitle { color: var(--text-muted); font-size: 14px; max-width: 500px; margin: auto; }
+
+.carta-section { margin-bottom: 50px; }
+.category-title { font-size: 26px; color: var(--pomodoro-red); border-bottom: 2px solid var(--charcoal-dark); padding-bottom: 8px; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 0.5px; font-family: var(--font-main); font-weight: 600; font-size: 18px; }
+
+/* Item de menú tradicional con puntos suspensivos elegantes */
+.menu-item { margin-bottom: 28px; page-break-inside: avoid; }
+.menu-item-main { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.menu-item-name { font-family: var(--font-heading); font-size: 20px; font-weight: 700; color: var(--charcoal-dark); }
+.menu-item-dots { flex-grow: 1; border-bottom: 1px dotted #cbd2cd; margin: 0 12px; position: relative; top: -4px; }
+.menu-item-price { font-family: var(--font-main); font-size: 16px; font-weight: 600; color: var(--charcoal-dark); }
+.menu-item-desc { color: var(--text-muted); font-size: 14px; line-height: 1.5; padding-right: 60px; }
+
+
+/* RESPONSIVE (MÓVILES) */
+@media (max-width: 850px) {
+  .hero-content-center h1 { font-size: 36px; }
+  .hero-content-center p.sub { font-size: 16px; }
+  .hero-actions { flex-direction: column; gap: 10px; max-width: 300px; margin: auto; }
+  .grid-location { grid-template-columns: 1fr; }
+  .map-container { height: 300px; min-height: auto; }
+  .location-info { padding: 30px 20px; }
+  .menu-item-desc { padding-right: 0; }
+  
+  .menu-toggle { display: block; }
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: #191615; padding: 20px; border-top: 1px solid #2e2624; box-shadow: 0 10px 15px rgba(0,0,0,0.2); }
+  .nav-links.active { display: flex; }
+  .nav-links a { margin-left: 0; padding: 12px 0; border-bottom: 1px solid #2e2624; width: 100%; }
+}
